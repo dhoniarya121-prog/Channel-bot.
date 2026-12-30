@@ -393,12 +393,57 @@ def _drop_footer(h: str, footer_texts: set[str]) -> str:
     return "\n".join(kept)
 
 
+def _any_style(word: str) -> str:
+    """Regex for a word typed in normal letters or in the bold unicode letters our designs use."""
+    out = []
+    for ch in word:
+        if "A" <= ch <= "Z":
+            i = ord(ch) - ord("A")
+            out.append("[%s%s%s%s]" % (ch, ch.lower(), chr(0x1D5D4 + i), chr(0x1D400 + i)))
+        else:
+            out.append(re.escape(ch))
+    return "".join(out)
+
+
+_GAP = r"(?:\s|<[^>]+>)*"           # spaces / formatting tags between the words
+_DECOR = r"(?:[✨🍿🔥]\ufe0f?" + _GAP + ")*"
+
+
+def _header_pattern(words: str) -> str:
+    *head, last = words.split()
+    tail = ""                        # the last word may be cut short by an earlier "…" truncation
+    for ch in reversed(last[1:]):
+        tail = "(?:" + _any_style(ch) + tail + ")?"
+    return _GAP.join([_any_style(w) for w in head] + [_any_style(last[0]) + tail])
+
+
+_OUR_HEADERS = re.compile(
+    _DECOR + "(?:" + "|".join(_header_pattern(h) for h in (
+        "JOIN OUR OFFICIAL CHANNELS", "JOIN OUR NETWORK", "WATCH • CHAT • REQUEST")) + ")"
+    + r"(?:[ \t]*[✨🔥…]\ufe0f?)*")
+_EMPTY_PAIR = re.compile(r"<([a-z-]+)(?:\s[^>]*)?>([ \t]*)</\1>")
+
+
+def _drop_our_headers(h: str) -> str:
+    """Remove headings of our own designs wherever they are, even repeated or glued to the title."""
+    out = _OUR_HEADERS.sub(lambda m: "".join(_TAGS.findall(m.group(0))), h or "")
+    out = out.replace(DIVIDER, "")
+    out = re.sub(r"\[[ \t]*\][ \t]*", "", out)          # "[ ]" left behind by a removed @username
+    if out == (h or ""):
+        return out
+    n = 1
+    while n:
+        out, n = _EMPTY_PAIR.subn(r"\2", out)
+    return "\n".join(ln.rstrip() for ln in out.split("\n")).strip()
+
+
 def build_caption(original_html: str | None, template: str, links: dict, old_links=(),
                   file_name: str | None = None, limit: int = CAPTION_LIMIT, channel_name: str | None = None) -> str:
     if "{channel_name}" in template:
         original_html = "\n".join(ln for ln in (original_html or "").split("\n")
                                   if not _NAME_LINE.match(strip_tags(ln).strip()))
     template = fill_channel_name(template, channel_name)
+    original_html = _drop_our_headers(original_html)
     known = [v for v in links.values() if v] + list(old_links or [])
     footer = {strip_tags(ln).strip() for ln in render(template, "", links).split("\n")} - {""}
     cleaned = _unwrap(_strip_prefix(_drop_footer(original_html or "", footer), template, links),
