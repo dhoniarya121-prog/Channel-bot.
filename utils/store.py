@@ -35,6 +35,15 @@ def _fresh_channel(title: str = "") -> dict:
             "color": "auto", "font": "normal"}
 
 
+def _add_new_links(link_sets) -> None:
+    """One-time upgrade: give saved ROAROIC link sets the links added later. Other people's links are left alone."""
+    for links in link_sets:
+        if isinstance(links, dict) and links.get("main_channel") == settings.LINKS.get("main_channel"):
+            for key in ("request_group", "movie_world"):
+                if len(links) < MAX_LINKS:
+                    links.setdefault(key, settings.LINKS[key])
+
+
 def _normalise(data) -> dict:
     data = data if isinstance(data, dict) else {}
     d = _fresh_default()
@@ -73,7 +82,9 @@ def _normalise(data) -> dict:
         if not isinstance(c["old_links"], list):
             c["old_links"] = []
     banned = sorted({int(x) for x in (data.get("banned") or []) if re.fullmatch(r"\d+", str(x))})
-    return {"version": 2, "default": d, "channels": channels, "users": users, "banned": banned}
+    if data.get("version", 2) < 3:
+        _add_new_links(c.get("links") for c in [d, *channels.values(), *(u["default"] for u in users.values())])
+    return {"version": 3, "default": d, "channels": channels, "users": users, "banned": banned}
 
 
 def _load(path) -> dict:

@@ -14,9 +14,9 @@ MEDIA_ATTRS = ("document", "video", "audio", "animation", "voice", "photo")
 MODES = {"caption": "📝 Captions", "buttons": "🔘 Buttons", "both": "📝🔘 Captions + Buttons",
          "unbutton": "🚫 Remove buttons"}
 BATCH = 100
-DELAY = float(os.getenv("EDIT_DELAY", "0.3"))        # pause between old-post edits (was 1.2s)
-AUTO_DELAY = float(os.getenv("AUTO_EDIT_DELAY", "0.15"))  # pause after a new-post edit (was 0.6s)
-_lock = asyncio.Lock()
+DELAY = float(os.getenv("EDIT_DELAY", "0.05"))       # pause between old-post edits
+AUTO_DELAY = float(os.getenv("AUTO_EDIT_DELAY", "0"))     # pause after a new-post edit
+_locks: dict = {}    # one lock per channel, so a busy channel does not hold up the others
 _tasks: set = set()
 
 
@@ -49,7 +49,8 @@ async def apply(client, m, mode: str = "auto") -> str:
     markup = tg.url_markup(eff["buttons"], eff["per_row"], eff["color"], eff["font"]) if want_btn else None
     if want_caption and media:
         cap = m.caption
-        new = compute_caption(cap.html if cap else "", getattr(media, "file_name", None), chat_id)
+        new = compute_caption(cap.html if cap else "", getattr(media, "file_name", None), chat_id,
+                              getattr(m.chat, "title", None))
         await client.edit_message_caption(chat_id, m.id, new, reply_markup=markup or keep_markup(m))
         return "edited"
     if want_btn and (media or getattr(m, "text", None)):
@@ -61,8 +62,8 @@ async def apply(client, m, mode: str = "auto") -> str:
 async def auto_edit(client, m) -> None:
     """New channel post: edit it, gently (flood-wait aware)."""
     from pyrogram.errors import ChatAdminRequired, FloodWait, MessageNotModified, RPCError
-    async with _lock:
-        for _ in range(2):
+    async with _locks.setdefault(m.chat.id, asyncio.Lock()):
+        for _ in range(5):              # enough retries that a flood wait does not drop the post
             try:
                 await apply(client, m, "auto")
                 break

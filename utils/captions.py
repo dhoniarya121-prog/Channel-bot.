@@ -34,6 +34,7 @@ MINIMAL_TEMPLATE = (
 )
 
 
+COLUMN = " ┃ "
 DIVIDER = "★━━━━━━❘༻༺❘━━━━━━★"
 ROAROIC_LINKS = {
     "main_channel": "https://t.me/roaroic1",
@@ -42,36 +43,44 @@ ROAROIC_LINKS = {
     "discussion_group": "https://t.me/+HwZPzMx1njs2N2Y9",
     "notification_channel": "https://t.me/+vNAhFBYrIQg5ZTk9",
     "backup_channel": "https://t.me/roaroic0",
+    "request_group": "https://t.me/+HdqRK2pSf084MTVl",
+    "movie_world": "https://t.me/RoaroicCinema",
 }
 ROAROIC_SIMPLE_TEMPLATE = (
     "<b>[ {backup_channel_at} ]</b> {original_caption}\n\n"
     "<blockquote>✦━━━━━ 🔥 𝗝𝗢𝗜𝗡 𝗢𝗨𝗥 𝗡𝗘𝗧𝗪𝗢𝗥𝗞 🔥 ━━━━━✦\n"
-    '🎬 ➤ <b><a href="{main_channel}">𝗠𝗢𝗩𝗜𝗘 𝗨𝗣𝗗𝗔𝗧𝗘𝗦</a></b>\n'
-    '🤖 ➤ <b><a href="{movie_bot}">𝗠𝗢𝗩𝗜𝗘 𝗕𝗢𝗧</a></b>\n'
-    '👥 ➤ <b><a href="{movies_group}">𝗠𝗢𝗩𝗜𝗘𝗦 𝗚𝗥𝗢𝗨𝗣</a></b>\n'
-    '💬 ➤ <b><a href="{discussion_group}">𝗗𝗜𝗦𝗖𝗨𝗦𝗦𝗜𝗢𝗡 𝗚𝗥𝗢𝗨𝗣</a></b>\n'
-    '🔔 ➤ <b><a href="{notification_channel}">𝗡𝗢𝗧𝗜𝗙𝗜𝗖𝗔𝗧𝗜𝗢𝗡 𝗖𝗛𝗔𝗡𝗡𝗘𝗟</a></b>\n'
-    '💾 ➤ <b><a href="{backup_channel}">𝗕𝗔𝗖𝗞𝗨𝗣 𝗖𝗛𝗔𝗡𝗡𝗘𝗟</a></b>\n'
+    '🎬 ➤ <b><a href="{main_channel}">𝗠𝗢𝗩𝗜𝗘\'𝗦 𝗡𝗘𝗪\'𝗦 🗞</a></b> ┃ 🤖 ➤ <b><a href="{movie_bot}">𝗠𝗢𝗩𝗜𝗘 𝗕𝗢𝗧</a></b>\n'
+    '👥 ➤ <b><a href="{movies_group}">𝗠𝗢𝗩𝗜𝗘𝗦 𝗚𝗥𝗢𝗨𝗣</a></b> ┃ 🙋 ➤ <b><a href="{request_group}">𝓜𝓞𝓥𝓘𝓔𝓢 𝓡𝓔𝓠𝓤𝓔𝓢𝓣</a></b>\n'
+    '💬 ➤ <b><a href="{discussion_group}">𝗗𝗜𝗦𝗖𝗨𝗦𝗦𝗜𝗢𝗡 𝗚𝗥𝗢𝗨𝗣</a></b> ┃ 🔔 ➤ <b><a href="{notification_channel}">𝗡𝗢𝗧𝗜𝗙𝗜𝗖𝗔𝗧𝗜𝗢𝗡 𝗖𝗛𝗔𝗡𝗡𝗘𝗟</a></b>\n'
+    '💾 ➤ <b><a href="{backup_channel}">𝗕𝗔𝗖𝗞𝗨𝗣 𝗖𝗛𝗔𝗡𝗡𝗘𝗟</a></b> ┃ 🌍 ➤ <b><a href="{movie_world}">𝓡𝓸𝓪𝓻𝓸𝓲𝓬 𝓜𝓸𝓿𝓲𝓮 𝓦𝓸𝓻𝓵𝓭</a></b>\n'
     "✦━━━━━━━━━━━━━━━━━━━━━━✦</blockquote>\n"
     + DIVIDER + "\n"
-    "⚡ <b>ROAROIC MOVIE'S || 0.1</b> ⚡"
+    "⚡ <b>{channel_name}</b> ⚡"
 )
 ROAROIC_TEMPLATE = (
     "<b>[ {backup_channel_at} ]</b> {original_caption}\n\n"
     + DIVIDER + "\n"
     "<blockquote>✨ <b>𝗝𝗢𝗜𝗡 𝗢𝗨𝗥 𝗢𝗙𝗙𝗜𝗖𝗜𝗔𝗟 𝗖𝗛𝗔𝗡𝗡𝗘𝗟𝗦</b>\n"
-    '🎬 ❯❯ <b><a href="{main_channel}">𝗠𝗢𝗩𝗜𝗘 𝗨𝗣𝗗𝗔𝗧𝗘𝗦</a></b>\n'
-    '💾 ❯❯ <b><a href="{backup_channel}">𝗕𝗔𝗖𝗞𝗨𝗣 𝗖𝗛𝗔𝗡𝗡𝗘𝗟</a></b>\n'
-    '🔔 ❯❯ <b><a href="{notification_channel}">𝗡𝗢𝗧𝗜𝗙𝗜𝗖𝗔𝗧𝗜𝗢𝗡 𝗖𝗛𝗔𝗡𝗡𝗘𝗟</a></b>\n'
+    '🎬 ❯❯ <b><a href="{main_channel}">𝗠𝗢𝗩𝗜𝗘\'𝗦 𝗡𝗘𝗪\'𝗦 🗞</a></b> ┃ 💾 ❯❯ <b><a href="{backup_channel}">𝗕𝗔𝗖𝗞𝗨𝗣 𝗖𝗛𝗔𝗡𝗡𝗘𝗟</a></b>\n'
+    '🔔 ❯❯ <b><a href="{notification_channel}">𝗡𝗢𝗧𝗜𝗙𝗜𝗖𝗔𝗧𝗜𝗢𝗡 𝗖𝗛𝗔𝗡𝗡𝗘𝗟</a></b> ┃ 🌍 ❯❯ <b><a href="{movie_world}">𝓡𝓸𝓪𝓻𝓸𝓲𝓬 𝓜𝓸𝓿𝓲𝓮 𝓦𝓸𝓻𝓵𝓭</a></b>\n'
     "┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈</blockquote>\n"
     "<blockquote>🍿 <b>𝗪𝗔𝗧𝗖𝗛 • 𝗖𝗛𝗔𝗧 • 𝗥𝗘𝗤𝗨𝗘𝗦𝗧</b>\n"
-    '🤖 ❯❯ <b><a href="{movie_bot}">𝗠𝗢𝗩𝗜𝗘 𝗕𝗢𝗧</a></b>\n'
-    '👥 ❯❯ <b><a href="{movies_group}">𝗠𝗢𝗩𝗜𝗘𝗦 𝗚𝗥𝗢𝗨𝗣</a></b>\n'
-    '💬 ❯❯ <b><a href="{discussion_group}">𝗗𝗜𝗦𝗖𝗨𝗦𝗦𝗜𝗢𝗡 𝗚𝗥𝗢𝗨𝗣</a></b>\n'
+    '🤖 ❯❯ <b><a href="{movie_bot}">𝗠𝗢𝗩𝗜𝗘 𝗕𝗢𝗧</a></b> ┃ 👥 ❯❯ <b><a href="{movies_group}">𝗠𝗢𝗩𝗜𝗘𝗦 𝗚𝗥𝗢𝗨𝗣</a></b>\n'
+    '🙋 ❯❯ <b><a href="{request_group}">𝓜𝓞𝓥𝓘𝓔𝓢 𝓡𝓔𝓠𝓤𝓔𝓢𝓣</a></b> ┃ 💬 ❯❯ <b><a href="{discussion_group}">𝗗𝗜𝗦𝗖𝗨𝗦𝗦𝗜𝗢𝗡 𝗚𝗥𝗢𝗨𝗣</a></b>\n'
     "┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈</blockquote>\n"
     + DIVIDER + "\n"
-    "💫 <b>ROAROIC MOVIE'S || 0.1</b> 💫"
+    "💫 <b>{channel_name}</b> 💫\n"
+    "<b>MOVIES NEWS 🗞</b>"
 )
+
+
+DEFAULT_CHANNEL_NAME = "ROAROIC MOVIE'S || 0.1"
+_NAME_LINE = re.compile(r"^([💫⚡]) .+ \1$")        # our channel-name footer, also with an older name
+
+
+def fill_channel_name(template: str, name: str | None) -> str:
+    safe = html.escape((name or "").strip() or DEFAULT_CHANNEL_NAME).replace("{", "(").replace("}", ")")
+    return template.replace("{channel_name}", safe)
 
 
 def label(key: str) -> str:
@@ -191,6 +200,7 @@ def validate_template(text: str, keys=DEFAULT_LINK_KEYS) -> tuple[bool, str]:
     text = (text or "").strip()
     if not text:
         return False, "Template is empty."
+    text = fill_channel_name(text, None)
     if "{original_caption}" not in text:
         return False, "Template must contain {original_caption} so the original caption is preserved."
     allowed = {"original_caption", *keys, *(k + "_at" for k in keys)}
@@ -284,6 +294,19 @@ def render(template: str, original_html: str, links: dict) -> str:
     seen: set[str] = set()
     out: list[str] = []
     for line in template.split("\n"):
+        if COLUMN in line and "{original_caption}" not in line:
+            # two links in one row: a missing link drops only its own column, not the whole row
+            taken = set(seen)
+            cells = []
+            for cell in line.split(COLUMN):
+                urls = [(links.get(r[1]) or "").strip() if r else "" for r in
+                        (_resolve(p, links) for p in _PH.findall(cell))]
+                if all(validate_url(u) and _norm_url(u) not in taken for u in urls):
+                    taken.update(_norm_url(u) for u in urls)
+                    cells.append(cell)
+            if not cells:
+                continue
+            line = COLUMN.join(cells)
         phs = [p for p in _PH.findall(line)]
         has_orig = "original_caption" in phs
         refs = [_resolve(p, links) for p in phs if p != "original_caption"]
@@ -372,7 +395,11 @@ def _drop_footer(h: str, footer_texts: set[str]) -> str:
 
 
 def build_caption(original_html: str | None, template: str, links: dict, old_links=(),
-                  file_name: str | None = None, limit: int = CAPTION_LIMIT) -> str:
+                  file_name: str | None = None, limit: int = CAPTION_LIMIT, channel_name: str | None = None) -> str:
+    if "{channel_name}" in template:
+        original_html = "\n".join(ln for ln in (original_html or "").split("\n")
+                                  if not _NAME_LINE.match(strip_tags(ln).strip()))
+    template = fill_channel_name(template, channel_name)
     known = [v for v in links.values() if v] + list(old_links or [])
     footer = {strip_tags(ln).strip() for ln in render(template, "", links).split("\n")} - {""}
     cleaned = _unwrap(_strip_prefix(_drop_footer(original_html or "", footer), template, links),
