@@ -49,10 +49,10 @@ ROAROIC_LINKS = {
 ROAROIC_SIMPLE_TEMPLATE = (
     "<b>[ {backup_channel_at} ]</b> {original_caption}\n\n"
     "<blockquote>✦━━━━━ 🔥 𝗝𝗢𝗜𝗡 𝗢𝗨𝗥 𝗡𝗘𝗧𝗪𝗢𝗥𝗞 🔥 ━━━━━✦\n"
-    '🎬 ➤ <b><a href="{main_channel}">𝗠𝗢𝗩𝗜𝗘\'𝗦 𝗡𝗘𝗪\'𝗦 🗞</a></b>   ┃ 🤖 ➤ <b><a href="{movie_bot}">𝗠𝗢𝗩𝗜𝗘 𝗕𝗢𝗧</a></b>\n'
-    '👥 ➤ <b><a href="{movies_group}">𝗠𝗢𝗩𝗜𝗘𝗦 𝗚𝗥𝗢𝗨𝗣</a></b>         ┃ 🙋 ➤ <b><a href="{request_group}">𝓜𝓞𝓥𝓘𝓔𝓢 𝓡𝓔𝓠𝓤𝓔𝓢𝓣</a></b>\n'
-    '💬 ➤ <b><a href="{discussion_group}">𝗗𝗜𝗦𝗖𝗨𝗦𝗦𝗜𝗢𝗡 𝗚𝗥𝗢𝗨𝗣</a></b> ┃ 🔔 ➤ <b><a href="{notification_channel}">𝗡𝗢𝗧𝗜𝗙𝗜𝗖𝗔𝗧𝗜𝗢𝗡 𝗖𝗛𝗔𝗡𝗡𝗘𝗟</a></b>\n'
-    '💾 ➤ <b><a href="{backup_channel}">𝗕𝗔𝗖𝗞𝗨𝗣 𝗖𝗛𝗔𝗡𝗡𝗘𝗟</a></b>     ┃ 🌍 ➤ <b><a href="{movie_world}">𝓡𝓸𝓪𝓻𝓸𝓲𝓬 𝓜𝓸𝓿𝓲𝓮 𝓦𝓸𝓻𝓵𝓭</a></b>\n'
+    '🎬 ➤ <b><a href="{main_channel}">𝗠𝗢𝗩𝗜𝗘\'𝗦 𝗡𝗘𝗪\'𝗦 🗞</a></b>    ┃ 🤖 ➤ <b><a href="{movie_bot}">𝗠𝗢𝗩𝗜𝗘\'𝗦 𝗕𝗢𝗧</a></b>\n'
+    '👥 ➤ <b><a href="{movies_group}">𝗠𝗢𝗩𝗜𝗘𝗦 𝗚𝗥𝗢𝗨𝗣</a></b>          ┃ 🙋 ➤ <b><a href="{request_group}">𝗠𝗢𝗩𝗜𝗘\'𝗦 REQUEST</a></b>\n'
+    '💬 ➤ <b><a href="{discussion_group}">𝗗𝗜𝗦𝗖𝗨𝗦𝗦𝗜𝗢𝗡 𝗚𝗥𝗢𝗨𝗣</a></b>  ┃ 🔔 ➤ <b><a href="{notification_channel}">𝗡𝗢𝗧𝗜𝗙𝗜𝗖𝗔𝗧𝗜𝗢𝗡 </a></b>\n'
+    '💾 ➤ <b><a href="{backup_channel}">𝗕𝗔𝗖𝗞𝗨𝗣 𝗖𝗛𝗔𝗡𝗡𝗘𝗟</a></b>      ┃ 🌍 ➤ <b><a href="{movie_world}"> 𝗠𝗢𝗩𝗜𝗘\'𝗦 World</a></b>\n'
     "✦━━━━━━━━━━━━━━━━━━━━━━✦</blockquote>\n"
     + DIVIDER + "\n"
     "⚡ <b>{channel_name}</b> ⚡"
