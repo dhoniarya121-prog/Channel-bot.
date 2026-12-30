@@ -37,10 +37,10 @@ MINIMAL_TEMPLATE = (
 COLUMN = " ┃ "
 DIVIDER = "★━━━━━━❘༻༺❘━━━━━━★"
 ROAROIC_LINKS = {
-    "main_channel": "https://t.me/roaroic1",
+    "main_channel": "https://t.me/+-93xSk5ASWAyODNl",
     "movie_bot": "https://t.me/roaroic_bot",
     "movies_group": "https://t.me/roaroicgroup",
-    "discussion_group": "https://t.me/+HwZPzMx1njs2N2Y9",
+    "discussion_group": "https://t.me/+bdgrhcUG_DM2OTA1",
     "notification_channel": "https://t.me/+vNAhFBYrIQg5ZTk9",
     "backup_channel": "https://t.me/roaroic0",
     "request_group": "https://t.me/+HdqRK2pSf084MTVl",
@@ -74,7 +74,7 @@ ROAROIC_TEMPLATE = (
 )
 
 
-DEFAULT_CHANNEL_NAME = "ROAROIC MOVIE'S || 0.1"
+DEFAULT_CHANNEL_NAME = "ROAROIC MOVIE'S "
 _NAME_LINE = re.compile(r"^([💫⚡]) .+ \1$")        # our channel-name footer, also with an older name
 
 
