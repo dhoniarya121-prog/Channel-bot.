@@ -164,7 +164,7 @@ class TestRoaroicDesign(unittest.TestCase):
         self.assertEqual(out.count(captions.DIVIDER), 2)
         for url in captions.ROAROIC_LINKS.values():
             self.assertIn(url, out)
-        self.assertTrue(out.endswith("ROAROIC MOVIE'S || 0.1</b> 💫"))
+        self.assertTrue(out.endswith("<b>MOVIES NEWS 🗞</b>"))
         self.assertLessEqual(captions.visible_len(out), 1024)
 
     def test_reedit_is_stable_and_old_footer_removed(self):
@@ -176,7 +176,7 @@ class TestRoaroicDesign(unittest.TestCase):
     def test_long_caption_fits(self):
         out = captioning.compute_caption("A" * 3000, "x.mkv")
         self.assertLessEqual(captions.visible_len(out), 1024)
-        self.assertTrue(out.endswith("💫"))
+        self.assertTrue(out.endswith("<b>MOVIES NEWS 🗞</b>"))
 
 
 if __name__ == '__main__':
